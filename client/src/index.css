@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* DayZ Inspired Palette - Gritty, Dark, Survival */
+  
+  /* Base Backgrounds - Dark Grays & Blacks */
+  --background: 240 10% 4%;     /* Almost black */
+  --foreground: 0 0% 90%;       /* Off-white text */
+  
+  /* Primary - "Survivor Yellow/Orange" or "Toxic Green" - going with Toxic Green for high contrast against dark */
+  --primary: 142 70% 50%;       /* Neon/Toxic Green */
+  --primary-foreground: 145 80% 5%;
+  
+  /* Secondary - Muted Military Green/Gray */
+  --secondary: 120 10% 20%;
+  --secondary-foreground: 0 0% 90%;
+  
+  /* Muted elements */
+  --muted: 240 5% 15%;
+  --muted-foreground: 240 5% 60%;
+  
+  /* Accents based on Categories */
+  --accent-pve: 142 50% 45%;    /* Muted Green */
+  --accent-pvp: 0 70% 50%;      /* Blood Red */
+  --accent-rp: 260 60% 60%;     /* Deep Purple/Blue */
+  
+  /* Standard UI Colors */
+  --accent: 240 5% 20%;         /* Dark Gray for generic hover states */
+  --accent-foreground: 0 0% 95%;
+  
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  
+  --border: 240 5% 20%;
+  --input: 240 5% 20%;
+  --ring: 142 70% 50%;
+  
+  --radius: 0.25rem;            /* Sharper corners for military/tech feel */
+
+  /* Typography */
+  --font-display: 'Oxanium', display; /* Sci-fi/Military HUD feel */
+  --font-body: 'Rajdhani', sans-serif; /* Clean, technical */
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/30 selection:text-primary-foreground;
+    font-family: var(--font-body);
+    background-image: 
+      radial-gradient(circle at 50% 0%, hsl(var(--primary) / 0.05) 0%, transparent 40%),
+      linear-gradient(to bottom, transparent, hsl(var(--background)) 80%),
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply font-bold tracking-tight uppercase;
+  }
+}
+
+/* Custom Scrollbar for Webkit */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-background;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-secondary rounded-full hover:bg-secondary/80;
+}
+
+/* Utilities for Glitch Effect (Optional polish) */
+.glitch-text:hover {
+  text-shadow: 2px 0 var(--accent-pvp), -2px 0 var(--accent-rp);
+}
